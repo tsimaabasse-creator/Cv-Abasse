@@ -1,0 +1,524 @@
+
+/* ==============================
+   1. VARIABLES ET THEMES
+============================== */
+
+:root {
+    --primary: #191970;
+    --secondary: #00bcd4;
+    --background: #e9edf2;
+    --surface: #ffffff;
+    --text: #333333;
+    --muted: #777777;
+    --card: #f2f4f8;
+    --border: #dddddd;
+}
+
+body.dark {
+    --primary: #15152f;
+    --secondary: #00c9df;
+    --background: #10121a;
+    --surface: #1c2030;
+    --text: #eeeeee;
+    --muted: #b0b4c0;
+    --card: #292e40;
+    --border: #3a4052;
+}
+
+/* ==============================
+   2. GENERAL
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding: 30px;
+    line-height: 1.6;
+    transition: background .3s, color .3s;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px #0002;
+    transition: background .3s;
+}
+
+/* ==============================
+   3. HEADER
+============================== */
+
+.header {
+    background: var(--primary);
+    color: white;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+}
+
+.profile-photo img {
+    width: 135px;
+    height: 150px;
+    object-fit: cover;
+    border: 4px solid white;
+    border-radius: 8px;
+}
+
+.identity h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.identity h2 {
+    color: var(--secondary);
+    font-size: 19px;
+    margin: 5px 0;
+}
+
+.typing {
+    color: #ddd;
+    min-height: 25px;
+}
+
+.cursor {
+    color: var(--secondary);
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* THEME BUTTON */
+
+.theme-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--secondary);
+    color: var(--primary);
+    border: none;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+/* ==============================
+   4. NAVIGATION
+============================== */
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    padding: 15px;
+    background: var(--primary);
+}
+
+.nav-btn {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 11px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: var(--secondary);
+    color: #111;
+}
+
+.nav-btn i {
+    margin-right: 5px;
+}
+
+.admin-nav {
+    border: 1px solid var(--secondary);
+}
+
+/* ==============================
+   5. SECTIONS
+============================== */
+
+main {
+    padding: 40px;
+    min-height: 400px;
+}
+
+.content {
+    display: none;
+}
+
+.content.active {
+    display: block;
+    animation: fadeIn .5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content h3 {
+    color: var(--secondary);
+    font-size: 23px;
+    border-bottom: 2px solid var(--secondary);
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+}
+
+.content h3 i {
+    margin-right: 8px;
+}
+
+.description {
+    font-size: 16px;
+    line-height: 2;
+}
+
+/* ==============================
+   6. SOCIAL LINKS
+============================== */
+
+.social-links {
+    display: flex;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.social-links a {
+    color: var(--secondary);
+    font-size: 30px;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    color: var(--primary);
+    transform: translateY(-5px);
+}
+
+/* ==============================
+   7. CARDS
+============================== */
+
+.card {
+    background: var(--card);
+    border-left: 4px solid var(--secondary);
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+}
+
+.card h4 {
+    color: var(--secondary);
+    margin-bottom: 5px;
+}
+
+.date {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ==============================
+   8. COMPETENCES
+============================== */
+
+.skill {
+    margin-bottom: 25px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.bar {
+    height: 12px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
+
+/* ==============================
+   9. CENTRES D'INTERET
+============================== */
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.interest {
+    padding: 20px;
+    background: var(--card);
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ==============================
+   10. CONTACT
+============================== */
+
+.contact-info {
+    margin-bottom: 25px;
+}
+
+.contact-info p {
+    margin-bottom: 12px;
+}
+
+.contact-info i {
+    color: var(--secondary);
+    width: 25px;
+}
+
+form h4 {
+    margin-bottom: 15px;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    margin-bottom: 12px;
+    font-family: inherit;
+    outline: none;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: var(--secondary);
+}
+
+form textarea {
+    resize: vertical;
+}
+
+.primary-btn,
+.reset-btn,
+.download-btn {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+    margin-top: 10px;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.reset-btn {
+    background: #c0392b;
+    color: white;
+    margin-left: 8px;
+}
+
+.primary-btn:hover,
+.download-btn:hover {
+    background: var(--secondary);
+    color: #111;
+}
+
+.reset-btn:hover {
+    background: #e74c3c;
+}
+
+.status {
+    margin-top: 15px;
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+/* ==============================
+   11. ADMINISTRATION
+============================== */
+
+.admin-description {
+    margin-bottom: 20px;
+    color: var(--muted);
+}
+
+/* ==============================
+   12. FOOTER
+============================== */
+
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* ==============================
+   13. PDF BUTTON
+============================== */
+
+.download-btn {
+    display: block;
+    margin: 25px auto;
+    background: var(--primary);
+    color: white;
+}
+
+/* ==============================
+   14. RESPONSIVE
+============================== */
+
+@media(max-width: 650px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 55px;
+    }
+
+    .identity h1 {
+        font-size: 23px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .menu {
+        gap: 5px;
+    }
+
+    .nav-btn {
+        flex: 1 1 40%;
+        font-size: 12px;
+    }
+
+    .interest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reset-btn {
+        margin-left: 0;
+    }
+}
+
+/* ==============================
+   15. IMPRESSION PDF
+============================== */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .container {
+        box-shadow: none;
+        max-width: 100%;
+        overflow: visible;
+        background: white !important;
+    }
+
+    .menu,
+    .theme-btn,
+    .download-btn,
+    footer,
+    #admin,
+    #contact {
+        display: none !important;
+    }
+
+    main {
+        padding: 15px 0;
+        min-height: auto;
+    }
+
+    .content {
+        display: block !important;
+        color: black !important;
+        margin-bottom: 22px;
+        animation: none !important;
+        break-inside: auto;
+    }
+
+    .content h3 {
+        color: #191970 !important;
+    }
+
+    .card,
+    .interest {
+        background: #f2f4f8 !important;
+        color: black !important;
+        break-inside: avoid;
+    }
+
+    .bar span {
+        transition: none;
+    }
+
+    a {
+        text-decoration: none;
+    }
+}
