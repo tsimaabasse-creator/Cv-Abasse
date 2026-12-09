@@ -1,0 +1,245 @@
+
+/* CONFIGURATION GÉNÉRALE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e9edf2;
+    color: #333;
+    padding: 30px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+}
+
+/* HEADER */
+
+.header {
+    background: #191970;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 35px;
+    gap: 30px;
+}
+
+.photo {
+    width: 145px;
+    height: 165px;
+    flex-shrink: 0;
+    border: 4px solid white;
+    overflow: hidden;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.identity h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.identity h2 {
+    color: #00d4ff;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.identity p {
+    font-size: 13px;
+    color: #ddd;
+}
+
+/* CONTENT */
+
+.content {
+    display: grid;
+    grid-template-columns: 34% 66%;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: #f0f2f6;
+    padding: 30px 25px;
+}
+
+.sidebar section,
+.main-content section {
+    margin-bottom: 27px;
+}
+
+h3 {
+    color: #191970;
+    font-size: 17px;
+    border-bottom: 2px solid #00bcd4;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+/* LANGUES */
+
+.skill {
+    margin-bottom: 14px;
+    font-size: 13px;
+}
+
+.progress {
+    height: 6px;
+    background: #d4d8e0;
+    border-radius: 10px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    background: #00bcd4;
+    border-radius: 10px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    padding: 35px;
+}
+
+.main-content p {
+    font-size: 14px;
+    text-align: justify;
+}
+
+.item {
+    margin-bottom: 20px;
+    border-left: 3px solid #00bcd4;
+    padding-left: 15px;
+}
+
+.item h4 {
+    color: #191970;
+    font-size: 15px;
+    margin: 5px 0;
+}
+
+.date {
+    font-size: 12px;
+    font-weight: bold;
+    color: #00a4bd;
+}
+
+.note {
+    font-size: 12px !important;
+    color: #777;
+    font-style: italic;
+}
+
+/* FOOTER */
+
+footer {
+    background: #191970;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 12px;
+}
+
+/* BUTTON */
+
+.print-btn {
+    display: block;
+    margin: 25px auto;
+    padding: 13px 25px;
+    background: #191970;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.print-btn:hover {
+    background: #00a4bd;
+}
+
+/* RESPONSIVE MOBILE */
+
+@media screen and (max-width: 650px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content,
+    .sidebar {
+        padding: 25px;
+    }
+
+    .identity h1 {
+        font-size: 25px;
+    }
+}
+
+/* IMPRESSION PDF */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        padding: 0;
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .container {
+        width: 210mm;
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .print-btn {
+        display: none;
+    }
+
+    section, .item {
+        break-inside: avoid;
+    }
+}
